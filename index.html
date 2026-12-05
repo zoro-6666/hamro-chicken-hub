@@ -1,0 +1,346 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Hamro Chicken Hub – Cut To Order</title>
+<meta name="description" content="Fresh chicken, fish and eggs. Choose your order and send it on WhatsApp.">
+<meta name="theme-color" content="#a3171f">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,800&family=Figtree:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--tile:#f4efe6;--alt:#ebe3d3;--kraft:#e3cfa8;--red:#a3171f;--red2:#7d1017;--ink:#1f1a17;--mute:#5d534b;color-scheme:light;
+--r:10px;--sh:0 14px 34px rgba(31,26,23,.14)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;background:var(--tile);color:var(--ink);font:400 17px/1.65 Figtree,system-ui,sans-serif;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;opacity:.22;background:linear-gradient(#0000 calc(100% - 2px),#d9d1c2 0) 0 0/96px 96px,linear-gradient(90deg,#0000 calc(100% - 2px),#d9d1c2 0) 0 0/96px 96px}
+#stage{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.3}
+main,footer{position:relative;z-index:1}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.skip{position:absolute;left:-999px;top:8px;background:var(--ink);color:#fff;padding:8px 14px;z-index:20;border-radius:6px}.skip:focus{left:8px}
+.wrap{max-width:1180px;margin:0 auto}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;font-weight:800;line-height:1.05;margin:0}
+h1{font-size:clamp(2.8rem,6.6vw,5.6rem);color:var(--red);letter-spacing:-.02em}
+h2{font-size:clamp(2rem,4vw,3rem);margin-bottom:12px}
+h3{font-size:1.4rem;margin-bottom:8px}
+.sub{color:var(--mute);max-width:52ch;margin:0 0 36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--red);color:#fff;padding:14px 26px;border-radius:var(--r);font:800 1rem Figtree,system-ui,sans-serif;text-decoration:none;border:2px solid var(--red);cursor:pointer;transition:background .2s,transform .2s}
+.btn[hidden],.cart[hidden]{display:none}
+.btn:hover{background:var(--red2);border-color:var(--red2);transform:translateY(-2px)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink)}
+.btn.ghost:hover{background:var(--ink);color:var(--tile)}
+header{position:fixed;top:0;left:0;right:0;z-index:10;background:rgba(244,239,230,.88);backdrop-filter:blur(10px);transition:box-shadow .3s;padding-top:env(safe-area-inset-top,0px)}
+header.s{box-shadow:0 4px 20px rgba(31,26,23,.12)}
+.nav{display:flex;justify-content:space-between;align-items:center;height:68px;padding:0 5vw;max-width:1280px;margin:0 auto}
+.logo{font:800 1.5rem Fraunces,Georgia,serif;color:var(--red);text-decoration:none}
+nav{display:flex;align-items:center;gap:26px}
+nav a:not(.btn){color:var(--ink);text-decoration:none;font-weight:600}
+nav a:not(.btn):hover{color:var(--red)}
+nav .btn{padding:9px 20px}
+section{padding:92px 5vw}
+#order{padding-top:48px;padding-bottom:48px}
+.alt{background:var(--alt)}
+.hero{padding-top:128px;padding-bottom:64px}
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:40px;align-items:center}
+.open{display:inline-flex;align-items:center;gap:10px;font-weight:800;margin-bottom:18px;background:#fff;padding:6px 14px;border-radius:999px;box-shadow:0 2px 8px #0001}
+.open i{width:11px;height:11px;border-radius:50%;background:#999}
+.open.on i{background:#1f9d4a;animation:ping 1.8s infinite}
+@keyframes ping{0%{box-shadow:0 0 0 0 #1f9d4a88}100%{box-shadow:0 0 0 11px #1f9d4a00}}
+.lead{font-size:1.3rem;max-width:30ch;margin:20px 0 28px}
+.actions{display:flex;gap:12px;flex-wrap:wrap}
+.hero-art{display:grid;place-items:center;animation:float 6s ease-in-out infinite}
+.hero-art a{display:block}
+.hero-art img{width:100%;max-width:600px;height:clamp(280px,38vw,460px);object-fit:contain;filter:drop-shadow(0 26px 22px rgba(31,26,23,.25));transition:transform .15s,opacity .45s}
+@keyframes float{50%{transform:translateY(-12px)}}
+.hero-copy>*{animation:up .7s both}
+.hero-copy>:nth-child(2){animation-delay:.08s}.hero-copy>:nth-child(3){animation-delay:.16s}.hero-copy>:nth-child(4){animation-delay:.24s}
+@keyframes up{from{opacity:0;transform:translateY(22px)}}
+.strip{background:var(--red);color:#fff;padding:18px 5vw;display:flex;flex-wrap:wrap;gap:8px 44px;font-weight:800;justify-content:center}
+.cards3,.steps3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.card{background:#fff;border-radius:var(--r);padding:28px;box-shadow:var(--sh);border-top:6px solid var(--red)}
+.card p{margin:0;color:var(--mute)}
+#fresh{padding:64px 5vw}
+#fresh .sub{margin-bottom:20px}
+#fresh .card{padding:20px}
+.steps3{counter-reset:s}
+.step{position:relative;padding-top:64px}
+.step::before{counter-increment:s;content:counter(s);position:absolute;top:0;left:0;width:48px;height:48px;border-radius:50%;background:var(--red);color:#fff;font:800 1.4rem/48px Fraunces,Georgia,serif;text-align:center}
+.step p{margin:0;color:var(--mute)}
+#how{padding:56px 5vw}
+#how .sub{margin-bottom:18px}
+#how .steps3{gap:16px}
+#how .step{padding-top:48px}
+#policies{padding:18px 5vw}
+.policy-details{max-width:760px;margin:0 auto;padding:12px 16px;border:1px solid #d8cdb9;border-radius:8px;background:rgba(255,255,255,.65);font-size:.88rem}
+.policy-details summary{cursor:pointer;font-weight:800}
+.policy-details p{margin:8px 0 0;line-height:1.45}
+.policy-details p+p{margin-top:4px}
+.policy-details a{color:var(--red)}
+.center{text-align:center}.center .sub{margin-left:auto;margin-right:auto}
+#order .sub{margin-bottom:8px}
+.swipe-guide{font-size:.78rem;font-weight:600;color:var(--mute);text-align:center;margin:6px 0 18px}
+.pick{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;align-items:start}
+.pick>.paper{padding:24px}
+.pick>.paper h3{margin-bottom:6px}
+.pick>.paper .category-options{margin-bottom:8px;padding-bottom:10px}
+.pick>.paper .cuts{margin:10px 0 14px}
+.pick>.paper .skin-options{margin:0}
+.pick>.paper .skin-options button{padding:7px 10px;font-size:.88rem}
+.pick>.paper .skin-row{margin:4px 0 10px}
+.pick>.paper .cuts:not(.skin-options) button{padding:7px 10px;font-size:.88rem}
+.pick>.paper .delivery-choice{display:grid;grid-template-columns:1fr;gap:6px;margin-bottom:12px;padding:10px 12px}
+.pick>.paper .delivery-choice label{margin:0}
+.pick>.paper .delivery-choice small{font-size:.75rem;line-height:1.25;margin:0}
+.pick>.paper .qty{gap:10px;margin-bottom:8px}
+.pick>.paper .total{display:grid;grid-template-columns:1fr auto;align-items:center;gap:0 10px;margin:4px 0 12px}
+.pick>.paper .total-amount{font-size:1.55rem}
+.pick>.paper .total-detail{grid-column:1/-1}
+.order-actions{display:flex;flex-wrap:wrap;gap:10px}
+.order-actions .btn{flex:1 1 145px;padding:12px 14px}
+.pick>.paper .cart{margin:16px 0 12px;padding:14px}
+.pick>.paper .cart h4{margin-bottom:6px}
+.pick>.paper .cart-line{padding:8px 0}
+.pick>.paper .cart-empty{font-size:.9rem;line-height:1.4}
+.pick>.paper .cart-total{margin-top:8px;padding-top:8px}
+.chicken3d{text-align:center}
+.hint{font-weight:800;margin:10px 0 12px;min-height:1.7em}
+.category-options{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;padding-bottom:14px;border-bottom:1px solid rgba(31,26,23,.3)}
+.category-options button{font:700 .95rem Figtree,system-ui,sans-serif;padding:9px 16px;border:2px solid var(--ink);border-radius:999px;background:transparent;color:var(--ink);cursor:pointer}
+.category-options button[aria-pressed=true]{background:var(--ink);color:var(--tile)}
+.product-image-button{display:none;width:100%;max-width:400px;margin:20px auto 0;padding:0;border:0;background:none;cursor:pointer;touch-action:manipulation}
+.product-art{display:block;width:100%;max-width:100%;height:auto;margin:0;filter:drop-shadow(0 16px 16px rgba(31,26,23,.20))}
+.paper{background:var(--kraft);padding:32px;border-radius:var(--r);box-shadow:var(--sh)}
+.cuts{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 20px}
+.cuts button{font:600 .95rem Figtree,system-ui,sans-serif;padding:9px 14px;border-radius:8px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;transition:background .15s}
+.cuts button:hover{background:#0001}
+.cuts button[aria-pressed=true]{background:var(--ink);color:var(--tile)}
+.skin-label{font-weight:800;margin:0}
+.skin-options{margin:10px 0 20px}
+.skin-row{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.skin-row .skin-label{white-space:nowrap}
+.delivery-choice{margin:0 0 18px;padding:16px;background:rgba(255,255,255,.62);border:1px solid rgba(31,26,23,.12);border-left:4px solid var(--red);border-radius:8px}
+.delivery-choice label{display:block;font-weight:800;margin-bottom:8px}
+.delivery-choice select{appearance:none;width:100%;padding:12px 38px 12px 14px;border:1px solid #b7a995;border-radius:8px;background-color:#fff;background-image:linear-gradient(45deg,transparent 50%,var(--red) 50%),linear-gradient(135deg,var(--red) 50%,transparent 50%);background-position:calc(100% - 18px) 50%,calc(100% - 13px) 50%;background-size:5px 5px;background-repeat:no-repeat;color:var(--ink);font:600 .95rem Figtree,system-ui,sans-serif}
+.delivery-choice small{display:block;margin-top:8px;color:var(--mute);font-size:.8rem}
+.qty{display:flex;align-items:center;gap:14px;margin-bottom:12px}
+.qty button{width:46px;height:46px;font-size:1.4rem;border:2px solid var(--ink);background:transparent;color:var(--ink);border-radius:8px;cursor:pointer}
+.qty button:hover{background:var(--ink);color:var(--tile)}
+.qty output{font-weight:800;font-size:1.3rem;min-width:5ch;text-align:center}
+.total{display:flex;flex-direction:column;gap:3px;margin:0 0 18px}
+.total-title{font:800 1.1rem/1.3 Figtree,system-ui,sans-serif;color:var(--ink)}
+.total-amount{font:800 1.9rem/1.1 Fraunces,Georgia,serif;color:var(--red)}
+.total-detail{font:600 .92rem/1.4 Figtree,system-ui,sans-serif;color:var(--mute)}
+.cart{margin:24px 0 18px;padding:20px;background:#fff;border-radius:var(--r);border:1px solid rgba(31,26,23,.12)}
+.cart h4{font:800 1.2rem Fraunces,Georgia,serif;margin:0 0 10px}
+.cart-list{list-style:none;padding:0;margin:0}
+.cart-line{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #eee6dc}
+.cart-line:last-child{border-bottom:0}
+.cart-line strong,.cart-line small{display:block}
+.cart-line small{color:var(--mute)}
+.cart-remove{border:1px solid var(--ink);border-radius:6px;padding:6px 10px;background:transparent;color:var(--ink);font:700 .85rem Figtree,system-ui,sans-serif;cursor:pointer}
+.cart-remove:hover{background:var(--ink);color:#fff}
+.cart-empty{margin:0;color:var(--mute)}
+.cart-total{display:flex;justify-content:space-between;gap:12px;margin:12px 0 0;padding-top:12px;border-top:2px solid var(--ink);font-weight:800}
+.cart-total strong{font:800 1.45rem Fraunces,Georgia,serif;color:var(--red)}
+.btn[aria-disabled=true]{opacity:.55;cursor:not-allowed;pointer-events:none}
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:40px}
+.row{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed #0003}
+.row:last-child{border:0}
+.hours{background:#fff;border-top:5px solid var(--red)}
+.hours h3{margin-bottom:16px}
+.hours .row{align-items:center;padding:15px 0;border-bottom:1px solid #eee6dc}
+.hours .row span{font-weight:600}
+.hours .row b{color:var(--red);white-space:nowrap}
+.hours .delivery{display:block;border:0;padding-bottom:0}
+.hours .delivery span,.hours .delivery b{display:block;text-align:left}
+.hours .delivery b{margin-top:4px;color:var(--mute);font-size:.92rem;white-space:normal}
+address{font-style:normal;font-size:1.15rem;margin-bottom:22px}
+.fab{position:fixed;right:max(18px,env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));z-index:9;background:#1f9d4a;color:#fff;font-weight:800;text-decoration:none;padding:14px 22px;border-radius:999px;box-shadow:0 8px 22px #0004;transition:transform .2s}
+.fab:hover{transform:scale(1.05)}
+.fab.away{display:none}
+footer{background:var(--ink);color:#e9e2d6;padding:44px 5vw}
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:30px}
+footer a{color:#e9e2d6;display:block;text-decoration:none;margin-bottom:6px}footer a:hover{color:#fff;text-decoration:underline}
+footer small{display:block;margin-top:28px;opacity:.6}
+#pstage{position:relative;width:100%;max-width:420px;aspect-ratio:1/1.05;margin:0 auto;transition:transform .15s}
+#pstage.open{aspect-ratio:1/1.5}
+#pstage button{font:inherit}
+.whole,.pc{position:absolute;border:0;background:none;padding:0;cursor:pointer}
+.whole{touch-action:manipulation}
+.whole{left:10%;top:16%;width:80%;transition:opacity .6s,transform .8s cubic-bezier(.2,.8,.2,1)}
+.whole img,.pc img{width:100%;display:block;filter:drop-shadow(0 12px 12px #0003)}
+.open .whole{opacity:0;transform:scale(.5);pointer-events:none}
+.pc{opacity:0;pointer-events:none;transition:left .8s cubic-bezier(.2,.8,.2,1),top .8s cubic-bezier(.2,.8,.2,1),width .8s cubic-bezier(.2,.8,.2,1),opacity .5s,transform .2s}
+.open .pc{opacity:1;pointer-events:auto}
+.pc:hover,.pc:focus-visible{transform:scale(1.06)}
+.lab{display:block;margin:2px auto 0;width:max-content;background:var(--ink);color:var(--tile);font-weight:800;font-size:.85rem;padding:3px 10px;border-radius:4px}
+.pc.sel .lab{background:var(--red)}
+.pc.sel img{filter:drop-shadow(0 0 12px #a3171f)}
+.product-nav{display:flex;align-items:center;justify-content:center;gap:18px;margin:0 auto 8px}
+.product-nav button{width:46px;height:46px;border:2px solid var(--ink);border-radius:50%;background:#fff;color:var(--ink);font:800 1.5rem/1 Figtree,system-ui,sans-serif;cursor:pointer}
+.product-nav button:hover{background:var(--ink);color:#fff}
+.product-nav span{min-width:5ch;text-align:center;font-weight:800}
+@media(prefers-reduced-motion:reduce){.whole,.pc{transition:none}}
+
+@media(max-width:860px){.hero-grid,.pick,.visit,.cards3,.steps3,.fgrid{grid-template-columns:1fr}
+.hero{padding-top:96px;padding-bottom:32px}.hero-grid{gap:6px}.hero-art{order:1;margin-top:8px}.hero-art img{max-width:320px;height:clamp(190px,58vw,260px)}h1{font-size:clamp(2.5rem,10vw,3.3rem)}section{padding:64px 5vw}
+.strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 0;padding:12px 5vw;font-size:.82rem;text-align:center}
+.strip span{grid-column:span 2}.strip span:nth-child(4),.strip span:nth-child(5){grid-column:span 3}
+#fresh,#how{padding:36px 5vw}
+#fresh .sub,#how .sub{margin-bottom:14px}
+#fresh .cards3,#how .steps3{gap:10px}
+#fresh .card{padding:14px 18px;border-top-width:4px}
+#fresh .card h3,#how .step h3{font-size:1.15rem;margin-bottom:4px}
+#fresh .card p,#how .step p{font-size:.92rem;line-height:1.4}
+#how .step{padding:0 0 0 40px;min-height:30px}
+#how .step::before{width:30px;height:30px;font-size:1rem;line-height:30px}
+nav a:not(.btn){display:none}.fab{padding:12px 18px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<canvas id="stage" aria-hidden="true"></canvas>
+<header id="hd"><div class="nav"><a class="logo" href="#top">Hamro Chicken Hub</a><nav><a href="#fresh">Why fresh</a><a href="#how">How it works</a><a href="#order">Prices</a><a href="#visit">Visit</a><a class="btn" href="#order">Order</a></nav></div></header>
+<main id="main"><span id="top"></span>
+<section class="hero"><div class="wrap hero-grid">
+<div class="hero-copy"><div class="open" id="open"><i></i><span id="opent"></span></div>
+<h1>Fresh chicken, fish and eggs.</h1>
+<p class="lead">Fresh daily, cleaned and cut the way you cook it.</p>
+<div class="actions"><a class="btn" href="#order">Pick your cut</a><a class="btn ghost" href="#visit">Find the shop</a></div></div>
+<div class="hero-art"><a id="hero-product-link" href="#order" aria-label="Order fresh chicken"><img id="bird" alt="Fresh raw chicken on a plate" src="images/hero-chicken-plate.webp"></a></div>
+</div></section>
+<div class="strip"><span>Fresh chicken</span><span>Fresh fish</span><span>Fresh eggs</span><span>Cut to order</span><span>Home delivery</span></div>
+<section id="fresh"><div class="wrap"><h2>Why choose us</h2><p class="sub">Fresh, clean and cut to order.</p>
+<div class="cards3">
+<div class="card"><h3>Fresh every day</h3><p>Fresh each morning. Never frozen.</p></div>
+<div class="card"><h3>Cut your way</h3><p>Whole, curry cut, or your preferred pieces.</p></div>
+<div class="card"><h3>Honest weights</h3><p>Clean tools, accurate weights, no added water.</p></div>
+</div></div></section>
+<section id="how" class="alt"><div class="wrap"><h2>How it works</h2><p class="sub">Three easy steps.</p>
+<div class="steps3">
+<div class="step"><h3>Choose</h3><p>Pick chicken, fish, or eggs.</p></div>
+<div class="step"><h3>We prepare</h3><p>Cleaned and cut your way.</p></div>
+<div class="step"><h3>Take home</h3><p>Weigh, pack, and go.</p></div>
+</div></div></section>
+<section id="order"><div class="wrap"><h2 class="center">Build your order</h2><p class="sub center">Pick your items and send one combined order.</p>
+<div class="pick"><div class="chicken3d"><div class="product-nav" aria-label="Browse products"><button type="button" id="category-prev" aria-label="Previous product">←</button><span id="category-current" aria-live="polite">Chicken</span><button type="button" id="category-next" aria-label="Next product">→</button></div><div id="pstage"><button class="whole" id="whole" aria-label="Tap once to open chicken cuts; double-tap to add the selected item"><img src="images/whole-chicken.webp" alt="Whole raw chicken"></button><button class="pc" data-cut="5" data-l="12" data-t="1" data-w="32" tabindex="-1" style="left:30%;top:30%;width:40%"><img src="images/wings.webp" alt="Wings"><span class="lab">Wings</span></button><button class="pc" data-cut="4" data-l="56" data-t="1" data-w="32" tabindex="-1" style="left:30%;top:30%;width:40%"><img src="images/drumstick.webp" alt="Drumstick"><span class="lab">Drumstick</span></button><button class="pc" data-cut="2" data-l="12" data-t="34" data-w="32" tabindex="-1" style="left:30%;top:30%;width:40%"><img src="images/breast.webp" alt="Breast"><span class="lab">Breast</span></button><button class="pc" data-cut="3" data-l="56" data-t="34" data-w="32" tabindex="-1" style="left:30%;top:30%;width:40%"><img src="images/thigh.webp" alt="Thigh"><span class="lab">Thigh</span></button><button class="pc" data-cut="1" data-l="31" data-t="67" data-w="38" tabindex="-1" style="left:30%;top:30%;width:40%"><img src="images/curry-cut.webp" alt="Curry cut"><span class="lab">Curry cut</span></button></div><button type="button" class="product-image-button" id="product-image-button" aria-label="Single tap for order options; double-tap to add the selected item"><img class="product-art" id="product-art" alt=""></button><p class="hint" id="hint">Tap the chicken to cut it open</p><p class="swipe-guide" id="gesture-guide">Tap chicken to open the cuts; tap a cut to see order options. Double-tap a cut to add it.</p><button class="btn" id="tog" style="display:none">Close it up</button></div>
+<div class="paper"><h3>Select items</h3>
+<div class="category-options" role="group" aria-label="Choose a product"><button type="button" data-category="Chicken" aria-pressed="true">Chicken</button><button type="button" data-category="Fish" aria-pressed="false">Fish</button><button type="button" data-category="Egg" aria-pressed="false">Egg</button></div>
+<div class="cuts" role="group" aria-label="Choose a cut"></div>
+<div class="skin-row"><p class="skin-label">Skin</p><div class="cuts skin-options" role="group" aria-label="Skin preference"><button type="button" data-skin="with skin" aria-pressed="true">With skin</button><button type="button" data-skin="skinless" aria-pressed="false">Skinless</button></div></div>
+<div class="delivery-choice"><label for="delivery-area">Delivery area</label><select id="delivery-area"><option value="pickup" data-fee="0">Pickup (no delivery charge)</option><option value="Majitar" data-fee="10">Majitar · ₹10 delivery</option><option value="Bageykhola" data-fee="20">Bageykhola · ₹20 delivery</option><option value="Rangpoo" data-fee="30">Rangpoo · ₹30 delivery</option></select><small>Fee is added once to your total.</small></div>
+<div class="qty"><button id="m" aria-label="Less">−</button><output id="kg">1 kg</output><button id="p" aria-label="More">+</button></div>
+<p class="total" id="tot"></p>
+<div class="order-actions"><button type="button" class="btn" id="add-item">Add to basket</button><a class="btn ghost" id="direct-order" href="#" target="_blank" rel="noopener" aria-label="Order this item now on WhatsApp">Order now</a></div>
+<div class="cart" aria-live="polite" aria-label="Your basket" hidden><h4>Your basket</h4><ul class="cart-list" id="cart-list"></ul><div class="cart-total"><span>Order total</span><strong id="cart-total">₹0</strong></div></div>
+<a class="btn" id="wa" href="#" target="_blank" rel="noopener" aria-disabled="true" hidden>Send order on WhatsApp</a>
+</div></div></div></section>
+<section id="visit" class="alt"><div class="wrap visit">
+<div><h2>Visit the shop</h2><p class="sub">Walk in, or message us and we will have it ready.</p>
+<address>Hamro Chicken Hub<br>Near Divya Jyoti School, Majitar<br>Rangpo 737136, Sikkim<br>Shop owner: Rinchen Tamang<br>Phone: +91 75570 39352</address><a class="btn" href="#order">Order online</a></div>
+<div class="paper hours"><h3>Opening hours</h3>
+<div class="row"><span>Monday to Saturday</span><b>9am – 11pm</b></div>
+<div class="row"><span>Sunday</span><b>9am – 11pm</b></div>
+<div class="row delivery"><span>Home delivery</span><b>Available for Majitar, Bageykhola and Rangpoo</b></div></div>
+</div></section>
+<section id="policies"><div class="wrap">
+<details class="policy-details">
+<summary>Privacy, refunds &amp; complaints</summary>
+<p><strong>Privacy:</strong> Orders are placed via WhatsApp, where Meta processes messages under its own privacy terms.</p>
+<p>Hamro Chicken Hub collects only the details you share—such as your name, phone number, delivery address, and order items—strictly to prepare and deliver your order, and does not sell or share your information for marketing.</p>
+<p>Our website may use basic technical logs or cookies required for hosting and performance. You can message us on WhatsApp anytime to update or request deletion of your saved details.</p>
+<p><strong>Refunds:</strong> For an incorrect or damaged order, send a clear photo on WhatsApp within 1 hour of delivery. Approved refunds are processed within 7 working days to your original payment method.</p>
+<p><strong>Complaints &amp; Grievance Officer:</strong> Contact shop owner Rinchen Tamang on <a href="https://wa.me/917557039352" target="_blank" rel="noopener">WhatsApp</a> or call at <a href="tel:+917557039352">+91 75570 39352</a> with your order details and the issue.</p>
+</details></div></section>
+</main>
+<a class="fab" id="fab" href="#" target="_blank" rel="noopener">WhatsApp us</a>
+<footer><div class="wrap"><div class="fgrid"><div><h3 style="color:#fff">Hamro Chicken Hub</h3><p>Fresh chicken, cut to order, every day.</p></div>
+<div><a href="#fresh">Why fresh</a><a href="#how">How it works</a><a href="#order">Prices</a></div><div><a href="#visit">Visit</a><a href="#order">Order on WhatsApp</a><a href="#policies">Privacy &amp; refunds</a></div></div><small>© Hamro Chicken Hub. All rights reserved.</small></div></footer>
+<script>
+var cuts=[["Whole chicken",280,"cleaned","kg","Chicken"],["Curry cut",280,"small pieces for curry","kg","Chicken"],["Breast",280,"","kg","Chicken"],["Thigh",280,"bone-in","kg","Chicken"],["Drumstick",40,"bone-in","piece","Chicken"],["Wings",40,"cleaned, cut at joints","piece","Chicken"],["Fish",240,"fresh, cleaned","kg","Fish"],["Egg",9,"farm fresh","piece","Egg"],["Whole tray",250,"farm fresh","tray","Egg"]];
+var sel=0,quantity=1,skin="with skin",cart=[],box=document.querySelector('#order .cuts'),skinBox=document.querySelector('.skin-options'),categoryBox=document.querySelector('.category-options'),deliveryBox=document.getElementById('delivery-area'),categoryCurrent=document.getElementById('category-current'),productButton=document.getElementById('product-image-button'),gestureGuide=document.getElementById('gesture-guide'),NUM="917557039352";
+function renderCuts(category){box.innerHTML='';cuts.forEach(function(c,i){if(c[4]!==category)return;var b=document.createElement('button');b.textContent=c[0];b.setAttribute('aria-pressed',i===sel);b.onclick=function(){setSel(i)};box.appendChild(b)})}
+renderCuts("Chicken");
+[].forEach.call(categoryBox.children,function(b){b.onclick=function(){var category=b.dataset.category;[].forEach.call(categoryBox.children,function(x){x.setAttribute('aria-pressed',x===b)});var index=cuts.findIndex(function(c){return c[4]===category});setSel(index)}});
+function changeCategory(direction){var buttons=[].slice.call(categoryBox.children),current=buttons.findIndex(function(b){return b.getAttribute('aria-pressed')==='true'});buttons[(current+direction+buttons.length)%buttons.length].click()}
+document.getElementById('category-prev').onclick=function(){changeCategory(-1)};
+document.getElementById('category-next').onclick=function(){changeCategory(1)};
+function bindOrderImageGestures(element,onSingleTap,onDoubleTap){var tapTimer=null,suppressClickUntil=0;function clearTap(){if(tapTimer){clearTimeout(tapTimer);tapTimer=null}}function addItem(){clearTap();if(onDoubleTap)onDoubleTap();else document.getElementById('add-item').click()}function singleTap(){clearTap();onSingleTap()}element.addEventListener('touchend',function(e){if(e.changedTouches.length!==1)return;e.preventDefault();suppressClickUntil=Date.now()+700;if(tapTimer)addItem();else tapTimer=setTimeout(singleTap,300)},{passive:false});element.addEventListener('click',function(e){if(Date.now()<suppressClickUntil)return;if(e.detail>1){clearTap();return}if(e.detail===0){singleTap();return}clearTap();tapTimer=setTimeout(singleTap,300)});element.addEventListener('dblclick',function(){if(Date.now()<suppressClickUntil)return;addItem()})}
+function scrollToOrderNow(){document.querySelector('#order .paper').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
+bindOrderImageGestures(productButton,scrollToOrderNow);
+var orderSection=document.getElementById('order'),swipeStart;
+orderSection.addEventListener('touchstart',function(e){if(e.touches.length===1)swipeStart={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
+orderSection.addEventListener('touchend',function(e){if(!swipeStart)return;var dx=e.changedTouches[0].clientX-swipeStart.x,dy=e.changedTouches[0].clientY-swipeStart.y;swipeStart=null;if(Math.abs(dx)<60||Math.abs(dx)<Math.abs(dy))return;var buttons=categoryBox.children,current=0;for(var i=0;i<buttons.length;i++)if(buttons[i].getAttribute('aria-pressed')==='true')current=i;buttons[(current+(dx>0?1:-1)+buttons.length)%buttons.length].click()},{passive:true});
+orderSection.addEventListener('touchcancel',function(){swipeStart=null},{passive:true});
+[].forEach.call(skinBox.children,function(b){b.onclick=function(){skin=b.dataset.skin;upd()}});
+window.setSel=function(i){if(cuts[sel][3]!==cuts[i][3])quantity=1;sel=i;var category=cuts[i][4];renderCuts(category);[].forEach.call(categoryBox.children,function(b){b.setAttribute('aria-pressed',b.dataset.category===category)});categoryCurrent.textContent=category;gestureGuide.textContent=category==="Chicken"?"Tap chicken to open the cuts; tap a cut to see order options. Double-tap a cut to add it.":"Single tap the image for order options, or double-tap to add the selected item.";upd();window.pulse=1;if(category==="Chicken"&&window.hl)window.hl(i)};
+function upd(){var c=cuts[sel],unit=c[3],countUnit=unit==="piece"?(quantity===1?"piece":"pieces"):unit==="tray"?(quantity===1?"tray":"trays"):unit,subtotal=c[1]*quantity,deliveryOption=deliveryBox.options[deliveryBox.selectedIndex],deliveryFee=Number(deliveryOption.dataset.fee);[].forEach.call(box.children,function(b){var cut=cuts.find(function(x){return x[0]===b.textContent});b.setAttribute('aria-pressed',cut===c)});[].forEach.call(skinBox.children,function(b){b.setAttribute('aria-pressed',b.dataset.skin===skin)});
+var stage=document.getElementById('pstage'),product=document.getElementById('product-art'),hint=document.getElementById('hint'),tog=document.getElementById('tog');
+if(c[4]==="Chicken"){stage.style.display='block';productButton.style.display='none';hint.style.display='block'}else{stage.style.display='none';productButton.style.display='block';hint.style.display='none';tog.style.display='none';productButton.setAttribute('aria-label','Single tap for '+c[4].toLowerCase()+' order options; double-tap to add the selected item');product.src=c[4]==="Fish"?'images/fish.webp':'images/eggs.webp';product.alt=c[4]==="Fish"?'Fresh fish':'Fresh eggs'}
+skinBox.parentElement.style.display=c[4]==="Chicken"?'flex':'none';
+document.getElementById('kg').textContent=quantity+" "+unit;
+var total=document.getElementById('tot'),preference=c[4]==="Chicken"?(" · "+skin):"";total.textContent="";var title=document.createElement('span');title.className='total-title';title.textContent=c[0]+preference;total.appendChild(title);var amountLabel=document.createElement('span');amountLabel.className='total-amount';amountLabel.textContent="₹"+subtotal;total.appendChild(amountLabel);var detail=document.createElement('span');detail.className='total-detail';detail.textContent=quantity+" "+countUnit+" at ₹"+c[1]+"/"+unit+(c[2]?" · "+c[2]:"");total.appendChild(detail);
+var deliveryMessage=deliveryFee?"Delivery to "+deliveryBox.value+" (Rs "+deliveryFee+")":"Pickup (no delivery charge)";
+document.getElementById('direct-order').href="https://wa.me/"+NUM+"?text="+encodeURIComponent("Hi, I want to order "+quantity+" "+countUnit+" "+c[0]+preference+". Items Rs "+subtotal+". "+deliveryMessage+". Total Rs "+(subtotal+deliveryFee)+".");
+renderCart(deliveryFee);
+}
+function renderCart(deliveryFee){var list=document.getElementById('cart-list'),cartBox=document.querySelector('.cart'),total=0;cartBox.hidden=cart.length===0;list.textContent="";cart.forEach(function(item,index){var c=cuts[item.index],itemTotal=c[1]*item.quantity,unit=c[3],countUnit=unit==="piece"?(item.quantity===1?"piece":"pieces"):unit==="tray"?(item.quantity===1?"tray":"trays"):unit,preference=c[4]==="Chicken"?" · "+item.skin:"";total+=itemTotal;var li=document.createElement('li');li.className='cart-line';var info=document.createElement('span');var name=document.createElement('strong');name.textContent=c[0]+preference;var detail=document.createElement('small');detail.textContent=item.quantity+" "+countUnit+" × ₹"+c[1]+"/"+unit+" = ₹"+itemTotal;info.appendChild(name);info.appendChild(detail);var remove=document.createElement('button');remove.type='button';remove.className='cart-remove';remove.textContent='Remove';remove.setAttribute('aria-label','Remove '+c[0]+' from basket');remove.onclick=function(){cart.splice(index,1);upd()};li.appendChild(info);li.appendChild(remove);list.appendChild(li)});var grandTotal=total+deliveryFee;document.getElementById('cart-total').textContent="₹"+grandTotal;var wa=document.getElementById('wa');wa.hidden=cart.length===0;wa.setAttribute('aria-disabled',cart.length?'false':'true');if(cart.length){var lines=cart.map(function(item){var c=cuts[item.index],unit=c[3],countUnit=unit==="piece"?(item.quantity===1?"piece":"pieces"):unit==="tray"?(item.quantity===1?"tray":"trays"):unit,preference=c[4]==="Chicken"?" · "+item.skin:"";return item.quantity+" "+countUnit+" "+c[0]+preference+" (Rs "+c[1]*item.quantity+")"});var deliveryMessage=deliveryFee?"Delivery to "+deliveryBox.value+" (Rs "+deliveryFee+")":"Pickup (no delivery charge)";wa.href="https://wa.me/"+NUM+"?text="+encodeURIComponent("Hi, I want to order:\n"+lines.join("\n")+"\nItems Rs "+total+". "+deliveryMessage+". Total Rs "+grandTotal+".")}else{wa.href="#"}}
+document.getElementById('add-item').onclick=function(){var existing=cart.find(function(item){return item.index===sel&&item.skin===skin});if(existing)existing.quantity=Math.min(20,existing.quantity+quantity);else cart.push({index:sel,quantity:quantity,skin:skin});upd()};
+deliveryBox.onchange=upd;
+document.getElementById('wa').onclick=function(e){if(!cart.length)e.preventDefault()};
+document.getElementById('m').onclick=function(){var step=cuts[sel][3]==="kg"?.5:1;quantity=Math.max(step,quantity-step);upd()};
+document.getElementById('p').onclick=function(){var step=cuts[sel][3]==="kg"?.5:1;quantity=Math.min(20,quantity+step);upd()};
+upd();
+var d=new Date(),hr=d.getHours()+d.getMinutes()/60,on=hr>=9&&hr<23,o=document.getElementById('open');
+o.className='open'+(on?' on':'');document.getElementById('opent').textContent=on?'Open until 11pm':'Closed · opens 9am';
+document.getElementById('fab').href="https://wa.me/"+NUM+"?text="+encodeURIComponent("Hi, I want to order chicken");
+var fab=document.getElementById('fab');
+if('IntersectionObserver' in window)new IntersectionObserver(function(entries){fab.classList.toggle('away',entries[0].isIntersecting)}).observe(document.getElementById('wa'));
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+var hd=document.getElementById('hd');function sc(){hd.classList.toggle('s',scrollY>10)}addEventListener('scroll',sc,{passive:true});sc();
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,bird=document.getElementById('bird'),heroItems=[['images/hero-chicken-plate.webp','Fresh raw chicken on a plate','Chicken'],['images/fish.webp','Fresh fish','Fish'],['images/eggs.webp','Fresh eggs','Egg']],heroIndex=0,heroLink=document.getElementById('hero-product-link');
+heroLink.addEventListener('click',function(){var category=heroItems[heroIndex][2];[].forEach.call(document.querySelectorAll('.category-options button'),function(button){if(button.dataset.category===category)button.click()})});
+if(!reduce){
+heroItems.slice(1).forEach(function(item){var preload=new Image();preload.src=item[0]});
+setInterval(function(){bird.style.opacity='0';setTimeout(function(){heroIndex=(heroIndex+1)%heroItems.length;bird.src=heroItems[heroIndex][0];bird.alt=heroItems[heroIndex][1];heroLink.setAttribute('aria-label','Order '+heroItems[heroIndex][2].toLowerCase());bird.style.opacity='1'},450)},3500);
+addEventListener('pointermove',function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
+bird.style.transform='perspective(1000px) rotateY('+(x*16)+'deg) rotateX('+(-y*10)+'deg)'});
+}
+var cv=document.getElementById('stage'),R,N=110,sp=[],cg,S,C;
+try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
+S=new THREE.Scene();C=new THREE.PerspectiveCamera(40,1,.1,100);C.position.z=8;
+cg=new THREE.BufferGeometry();var pos=new Float32Array(N*3);
+for(var i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*16;pos[i*3+1]=(Math.random()-.5)*10;pos[i*3+2]=(Math.random()-.5)*6-1;sp.push(.2+Math.random()*.5)}
+cg.setAttribute('position',new THREE.BufferAttribute(pos,3));
+S.add(new THREE.Points(cg,new THREE.PointsMaterial({color:0x7fb0d4,size:.08,transparent:true,opacity:.7})))}catch(e){return}
+function size(){R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}
+addEventListener('resize',size);size();
+(function loop(){requestAnimationFrame(loop);var a=cg.attributes.position;
+if(!reduce)for(var i=0;i<N;i++){var v=a.getY(i)-sp[i]*.01;if(v<-5)v=5;a.setY(i,v)}
+a.needsUpdate=true;R.render(S,C)})();
+})();
+</script>
+<script>
+(function(){
+var st=document.getElementById('pstage'),hint=document.getElementById('hint'),tog=document.getElementById('tog'),pcs=[].slice.call(st.querySelectorAll('.pc')),open=false;
+var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function mark(i){pcs.forEach(function(p){var c=+p.dataset.cut;p.classList.toggle('sel',c===i)})}
+function setOpen(v){open=v;st.classList.toggle('open',v);tog.style.display=v?'inline-block':'none';
+hint.textContent=v?'Tap a part to choose it':'Tap the chicken to cut it open';
+pcs.forEach(function(p){p.style.left=(v?p.dataset.l:30)+'%';p.style.top=(v?p.dataset.t:30)+'%';p.style.width=(v?p.dataset.w:40)+'%';p.tabIndex=v?0:-1})}
+bindOrderImageGestures(document.getElementById('whole'),function(){setOpen(true)});
+pcs.forEach(function(p){bindOrderImageGestures(p,function(){setSel(+p.dataset.cut);if(matchMedia('(max-width:860px)').matches)document.querySelector('#order .paper').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})},function(){setSel(+p.dataset.cut);document.getElementById('add-item').click()})});
+tog.onclick=function(){setOpen(false);setSel(0)};
+window.hl=function(i){if(i===0)setOpen(false);else if(!open)setOpen(true);mark(i)};
+if(!reduce)st.parentNode.addEventListener('pointermove',function(e){var r=st.getBoundingClientRect();
+var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+st.style.transform='perspective(900px) rotateY('+(x*14)+'deg) rotateX('+(-y*10)+'deg)'});
+st.parentNode.addEventListener('pointerleave',function(){st.style.transform=''});
+})();
+</script>
+</body>
+</html>
