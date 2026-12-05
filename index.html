@@ -308,8 +308,12 @@ heroLink.addEventListener('click',function(){var category=heroItems[heroIndex][2
 if(!reduce){
 heroItems.slice(1).forEach(function(item){var preload=new Image();preload.src=item[0]});
 setInterval(function(){bird.style.opacity='0';setTimeout(function(){heroIndex=(heroIndex+1)%heroItems.length;bird.src=heroItems[heroIndex][0];bird.alt=heroItems[heroIndex][1];heroLink.setAttribute('aria-label','Order '+heroItems[heroIndex][2].toLowerCase());bird.style.opacity='1'},450)},3500);
-addEventListener('pointermove',function(e){var x=e.clientX/innerWidth-.5,y=e.clientY/innerHeight-.5;
-bird.style.transform='perspective(1000px) rotateY('+(x*16)+'deg) rotateX('+(-y*10)+'deg)'});
+function tiltBird(x,y){var px=x/innerWidth-.5,py=y/innerHeight-.5;bird.style.transform='perspective(1000px) rotateY('+(px*16)+'deg) rotateX('+(-py*10)+'deg)'}
+function resetBird(){bird.style.transform=''}
+addEventListener('pointermove',function(e){tiltBird(e.clientX,e.clientY)});
+addEventListener('touchmove',function(e){if(e.touches.length===1)tiltBird(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+addEventListener('touchend',resetBird,{passive:true});
+addEventListener('touchcancel',resetBird,{passive:true});
 }
 var cv=document.getElementById('stage'),R,N=110,sp=[],cg,S,C;
 try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
@@ -337,10 +341,16 @@ bindOrderImageGestures(document.getElementById('whole'),function(){setOpen(true)
 pcs.forEach(function(p){bindOrderImageGestures(p,function(){setSel(+p.dataset.cut);if(matchMedia('(max-width:860px)').matches)document.querySelector('#order .paper').scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})},function(){setSel(+p.dataset.cut);document.getElementById('add-item').click()})});
 tog.onclick=function(){setOpen(false);setSel(0)};
 window.hl=function(i){if(i===0)setOpen(false);else if(!open)setOpen(true);mark(i)};
-if(!reduce)st.parentNode.addEventListener('pointermove',function(e){var r=st.getBoundingClientRect();
-var x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
-st.style.transform='perspective(900px) rotateY('+(x*14)+'deg) rotateX('+(-y*10)+'deg)'});
-st.parentNode.addEventListener('pointerleave',function(){st.style.transform=''});
+function tiltStage(x,y){var r=st.getBoundingClientRect(),px=(x-r.left)/r.width-.5,py=(y-r.top)/r.height-.5;
+st.style.transform='perspective(900px) rotateY('+(px*14)+'deg) rotateX('+(-py*10)+'deg)'}
+function resetStage(){st.style.transform=''}
+if(!reduce){
+st.parentNode.addEventListener('pointermove',function(e){tiltStage(e.clientX,e.clientY)});
+st.parentNode.addEventListener('touchmove',function(e){if(e.touches.length===1)tiltStage(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+}
+st.parentNode.addEventListener('pointerleave',resetStage);
+st.parentNode.addEventListener('touchend',resetStage,{passive:true});
+st.parentNode.addEventListener('touchcancel',resetStage,{passive:true});
 })();
 </script>
 </body>
