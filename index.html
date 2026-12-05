@@ -181,8 +181,6 @@ footer small{display:block;margin-top:28px;opacity:.6}
 .product-nav button{width:46px;height:46px;border:2px solid var(--ink);border-radius:50%;background:#fff;color:var(--ink);font:800 1.5rem/1 Figtree,system-ui,sans-serif;cursor:pointer}
 .product-nav button:hover{background:var(--ink);color:#fff}
 .product-nav span{min-width:5ch;text-align:center;font-weight:800}
-@media(prefers-reduced-motion:reduce){.whole,.pc{transition:none}}
-
 @media(max-width:860px){.hero-grid,.pick,.visit,.cards3,.steps3,.fgrid{grid-template-columns:1fr}
 .hero{padding-top:96px;padding-bottom:32px}.hero-grid{gap:6px}.hero-art{order:1;margin-top:8px}.hero-art img{max-width:320px;height:clamp(190px,58vw,260px)}h1{font-size:clamp(2.5rem,10vw,3.3rem)}section{padding:64px 5vw}
 .strip{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px 0;padding:12px 5vw;font-size:.82rem;text-align:center}
@@ -196,7 +194,6 @@ footer small{display:block;margin-top:28px;opacity:.6}
 #how .step{padding:0 0 0 40px;min-height:30px}
 #how .step::before{width:30px;height:30px;font-size:1rem;line-height:30px}
 nav a:not(.btn){display:none}.fab{padding:12px 18px}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -268,7 +265,7 @@ function changeCategory(direction){var buttons=[].slice.call(categoryBox.childre
 document.getElementById('category-prev').onclick=function(){changeCategory(-1)};
 document.getElementById('category-next').onclick=function(){changeCategory(1)};
 function bindOrderImageGestures(element,onSingleTap,onDoubleTap){var tapTimer=null,suppressClickUntil=0,touchStart=null;function clearTap(){if(tapTimer){clearTimeout(tapTimer);tapTimer=null}}function addItem(){clearTap();if(onDoubleTap)onDoubleTap();else document.getElementById('add-item').click()}function singleTap(){clearTap();onSingleTap()}element.addEventListener('touchstart',function(e){if(e.touches.length!==1){touchStart=null;clearTap();return}touchStart={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});element.addEventListener('touchend',function(e){if(!touchStart||e.changedTouches.length!==1){touchStart=null;clearTap();suppressClickUntil=Date.now()+700;return}var touch=e.changedTouches[0],moved=Math.abs(touch.clientX-touchStart.x)>12||Math.abs(touch.clientY-touchStart.y)>12;touchStart=null;e.preventDefault();suppressClickUntil=Date.now()+700;if(moved){clearTap();return}if(tapTimer)addItem();else tapTimer=setTimeout(singleTap,300)},{passive:false});element.addEventListener('touchcancel',function(){touchStart=null;clearTap();suppressClickUntil=Date.now()+700},{passive:true});element.addEventListener('click',function(e){if(Date.now()<suppressClickUntil)return;if(e.detail>1){clearTap();return}if(e.detail===0){singleTap();return}clearTap();tapTimer=setTimeout(singleTap,300)});element.addEventListener('dblclick',function(){if(Date.now()<suppressClickUntil)return;addItem()})}
-function scrollToOrderNow(){document.querySelector('#order .paper').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth',block:'start'})}
+function scrollToOrderNow(){document.querySelector('#order .paper').scrollIntoView({behavior:'smooth',block:'start'})}
 bindOrderImageGestures(productButton,scrollToOrderNow);
 var orderSection=document.getElementById('order'),swipeStart;
 orderSection.addEventListener('touchstart',function(e){if(e.touches.length===1)swipeStart={x:e.touches[0].clientX,y:e.touches[0].clientY}},{passive:true});
@@ -303,9 +300,8 @@ if('IntersectionObserver' in window)new IntersectionObserver(function(entries){f
 <script>
 (function(){
 var hd=document.getElementById('hd');function sc(){hd.classList.toggle('s',scrollY>10)}addEventListener('scroll',sc,{passive:true});sc();
-var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches,bird=document.getElementById('bird'),heroItems=[['images/hero-chicken-plate.webp','Fresh raw chicken on a plate','Chicken'],['images/fish.webp','Fresh fish','Fish'],['images/eggs.webp','Fresh eggs','Egg']],heroIndex=0,heroLink=document.getElementById('hero-product-link');
+var bird=document.getElementById('bird'),heroItems=[['images/hero-chicken-plate.webp','Fresh raw chicken on a plate','Chicken'],['images/fish.webp','Fresh fish','Fish'],['images/eggs.webp','Fresh eggs','Egg']],heroIndex=0,heroLink=document.getElementById('hero-product-link');
 heroLink.addEventListener('click',function(){var category=heroItems[heroIndex][2];[].forEach.call(document.querySelectorAll('.category-options button'),function(button){if(button.dataset.category===category)button.click()})});
-if(!reduce){
 heroItems.slice(1).forEach(function(item){var preload=new Image();preload.src=item[0]});
 setInterval(function(){bird.style.opacity='0';setTimeout(function(){heroIndex=(heroIndex+1)%heroItems.length;bird.src=heroItems[heroIndex][0];bird.alt=heroItems[heroIndex][1];heroLink.setAttribute('aria-label','Order '+heroItems[heroIndex][2].toLowerCase());bird.style.opacity='1'},450)},3500);
 function tiltBird(x,y){var px=x/innerWidth-.5,py=y/innerHeight-.5;bird.style.transform='perspective(1000px) rotateY('+(px*16)+'deg) rotateX('+(-py*10)+'deg)'}
@@ -314,7 +310,6 @@ addEventListener('pointermove',function(e){tiltBird(e.clientX,e.clientY)});
 addEventListener('touchmove',function(e){if(e.touches.length===1)tiltBird(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
 addEventListener('touchend',resetBird,{passive:true});
 addEventListener('touchcancel',resetBird,{passive:true});
-}
 var cv=document.getElementById('stage'),R,N=110,sp=[],cg,S,C;
 try{R=new THREE.WebGLRenderer({canvas:cv,antialias:true,alpha:true});R.setPixelRatio(Math.min(devicePixelRatio,2));
 S=new THREE.Scene();C=new THREE.PerspectiveCamera(40,1,.1,100);C.position.z=8;
@@ -325,14 +320,13 @@ S.add(new THREE.Points(cg,new THREE.PointsMaterial({color:0x7fb0d4,size:.08,tran
 function size(){R.setSize(innerWidth,innerHeight,false);C.aspect=innerWidth/innerHeight;C.updateProjectionMatrix()}
 addEventListener('resize',size);size();
 (function loop(){requestAnimationFrame(loop);var a=cg.attributes.position;
-if(!reduce)for(var i=0;i<N;i++){var v=a.getY(i)-sp[i]*.01;if(v<-5)v=5;a.setY(i,v)}
+for(var i=0;i<N;i++){var v=a.getY(i)-sp[i]*.01;if(v<-5)v=5;a.setY(i,v)}
 a.needsUpdate=true;R.render(S,C)})();
 })();
 </script>
 <script>
 (function(){
 var st=document.getElementById('pstage'),hint=document.getElementById('hint'),tog=document.getElementById('tog'),pcs=[].slice.call(st.querySelectorAll('.pc')),open=false;
-var reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function mark(i){pcs.forEach(function(p){var c=+p.dataset.cut;p.classList.toggle('sel',c===i)})}
 function setOpen(v){open=v;st.classList.toggle('open',v);tog.style.display=v?'inline-block':'none';
 hint.textContent=v?'Tap a part to choose it':'Tap the chicken to cut it open';
@@ -344,10 +338,8 @@ window.hl=function(i){if(i===0)setOpen(false);else if(!open)setOpen(true);mark(i
 function tiltStage(x,y){var r=st.getBoundingClientRect(),px=(x-r.left)/r.width-.5,py=(y-r.top)/r.height-.5;
 st.style.transform='perspective(900px) rotateY('+(px*14)+'deg) rotateX('+(-py*10)+'deg)'}
 function resetStage(){st.style.transform=''}
-if(!reduce){
 st.parentNode.addEventListener('pointermove',function(e){tiltStage(e.clientX,e.clientY)});
 st.parentNode.addEventListener('touchmove',function(e){if(e.touches.length===1)tiltStage(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
-}
 st.parentNode.addEventListener('pointerleave',resetStage);
 st.parentNode.addEventListener('touchend',resetStage,{passive:true});
 st.parentNode.addEventListener('touchcancel',resetStage,{passive:true});
